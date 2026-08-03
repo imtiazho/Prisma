@@ -19,3 +19,10 @@ model User {
   name  String
   email String @unique
 }
+
+model Merchant {
+  id        Int      @id @default(autoincrement())
+  name      String
+  contact   String
+  createdAt DateTime @default(now())
+}
