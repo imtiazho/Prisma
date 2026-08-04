@@ -123,40 +123,63 @@ router.patch("/update-many-merchants", async (req, res) => {
       },
     });
 
-    res
-      .status(200)
-      .json({
-        success: true,
-        message: "Merchants updated successfully",
-        data: updateManyMerchants,
-      });
+    res.status(200).json({
+      success: true,
+      message: "Merchants updated successfully",
+      data: updateManyMerchants,
+    });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }
 });
 
+// Update many merchants by upsert
 router.patch("/update-merchants-by-upsert/:id", async (req, res) => {
   try {
     const updateManyMerchants = await prisma.merchant.upsert({
       where: { id: parseInt(req.params.id) },
       update: {
-        ...req.body
+        ...req.body,
       },
       create: {
-        ...req.body
+        ...req.body,
       },
     });
 
-    res
-      .status(200)
-      .json({
-        success: true,
-        message: "Merchants updated successfully",
-        data: updateManyMerchants,
-      });
+    res.status(200).json({
+      success: true,
+      message: "Merchants updated successfully",
+      data: updateManyMerchants,
+    });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }
 });
+
+// Delete a merchant by ID
+router.delete("/merchant/:id", async (req, res) => {
+  const id = parseInt(req.params.id);
+  try {
+    await prisma.merchant.delete({ where: { id } });
+    res
+      .status(200)
+      .json({ success: true, message: "Merchant deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+router.delete("/merchants/:id", async (req, res) => {
+  const id = parseInt(req.params.id);
+  try {
+    await prisma.merchant.deleteMany({ where: { id } }); // Use deleteMany to delete multiple merchants with the same ID
+    res
+      .status(200)
+      .json({ success: true, message: "Merchant deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 
 export default router;
