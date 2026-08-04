@@ -18,6 +18,7 @@ router.post("/merchant", async (req, res) => {
   }
 });
 
+// Create one more new merchant
 router.post("/merchants", async (req, res) => {
   try {
     const merchants = await prisma.merchant.createMany({
@@ -33,6 +34,7 @@ router.post("/merchants", async (req, res) => {
   }
 });
 
+// Get all merchants
 router.get("/merchants", async (req, res) => {
   try {
     const merchants = await prisma.merchant.findMany();
@@ -45,6 +47,7 @@ router.get("/merchants", async (req, res) => {
   }
 });
 
+// Get a merchant by ID
 router.get("/merchants/:id", async (req, res) => {
   const id = parseInt(req.params.id);
   try {
@@ -55,6 +58,7 @@ router.get("/merchants/:id", async (req, res) => {
   }
 });
 
+// Get a merchant by ID with selected fields
 router.get("/selected-field/merchants/:id", async (req, res) => {
   const id = parseInt(req.params.id);
   try {
@@ -66,6 +70,27 @@ router.get("/selected-field/merchants/:id", async (req, res) => {
     });
 
     res.status(200).json({ success: true, data: merchant });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Update a merchant by ID
+router.patch("/merchants/:id", async (req, res) => {
+  const id = parseInt(req.params.id);
+  try {
+    const updatedMerchant = await prisma.merchant.update({
+      where: { id },
+      data: req.body,
+    });
+
+    res
+      .status(200)
+      .json({
+        success: true,
+        message: "Merchant updated successfully",
+        data: updatedMerchant,
+      });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }
