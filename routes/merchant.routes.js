@@ -96,4 +96,26 @@ router.patch("/merchants/:id", async (req, res) => {
   }
 });
 
+
+router.patch("/selected-field/merchants/:id", async (req, res) => {
+  const id = parseInt(req.params.id);
+  try {
+    const updatedMerchant = await prisma.merchant.update({
+      where: { id },
+      data: {name: req.body.name},
+    });
+
+    res
+      .status(200)
+      .json({
+        success: true,
+        message: "Merchant updated successfully",
+        data: updatedMerchant,
+      });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+
 export default router;
