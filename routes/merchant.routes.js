@@ -181,5 +181,30 @@ router.delete("/merchants/:id", async (req, res) => {
   }
 });
 
+// GET: /merchants/search?keyword=node&minId=1&maxId=10
+router.get("/merchants-ad/search", async (req, res) => {
+  const { keyword, minId, maxId } = req.query;
+
+  try {
+    const merchants = await prisma.merchant.findMany({
+      where: {
+        name: keyword
+          ? {
+              contains: keyword,
+              mode: "insensitive", // Case-insensitive search
+            }
+          : undefined,
+        id: {
+          gte: minId ? parseInt(minId) : 1, // Greater than or equal
+          lte: maxId ? parseInt(maxId) : 100, // Less than or equal
+        },
+      },
+    });
+
+    res.status(200).json({ success: true, data: merchants });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
 
 export default router;
