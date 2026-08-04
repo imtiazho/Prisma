@@ -96,7 +96,7 @@ router.patch("/merchants/:id", async (req, res) => {
   }
 });
 
-
+// Update a merchant by ID with selected fields
 router.patch("/selected-field/merchants/:id", async (req, res) => {
   const id = parseInt(req.params.id);
   try {
@@ -116,6 +116,21 @@ router.patch("/selected-field/merchants/:id", async (req, res) => {
     res.status(500).json({ success: false, error: error.message });
   }
 });
+
+router.patch('/update-many-merchants', async (req, res) => {
+  try{
+    const updateManyMerchants = await prisma.merchant.updateMany({
+      // You can specify the conditions for selection of merchants to update here.
+      data: {
+        name: req.body.name
+      }
+    })
+
+    res.status(200).json({ success: true, message: "Merchants updated successfully", data: updateManyMerchants });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+})
 
 
 export default router;
