@@ -84,13 +84,11 @@ router.patch("/merchants/:id", async (req, res) => {
       data: req.body,
     });
 
-    res
-      .status(200)
-      .json({
-        success: true,
-        message: "Merchant updated successfully",
-        data: updatedMerchant,
-      });
+    res.status(200).json({
+      success: true,
+      message: "Merchant updated successfully",
+      data: updatedMerchant,
+    });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }
@@ -102,35 +100,63 @@ router.patch("/selected-field/merchants/:id", async (req, res) => {
   try {
     const updatedMerchant = await prisma.merchant.update({
       where: { id },
-      data: {name: req.body.name},
+      data: { name: req.body.name },
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Merchant updated successfully",
+      data: updatedMerchant,
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Update many merchants
+router.patch("/update-many-merchants", async (req, res) => {
+  try {
+    const updateManyMerchants = await prisma.merchant.updateMany({
+      // You can specify the conditions for selection of merchants to update here.
+      data: {
+        name: req.body.name,
+      },
     });
 
     res
       .status(200)
       .json({
         success: true,
-        message: "Merchant updated successfully",
-        data: updatedMerchant,
+        message: "Merchants updated successfully",
+        data: updateManyMerchants,
       });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }
 });
 
-router.patch('/update-many-merchants', async (req, res) => {
-  try{
-    const updateManyMerchants = await prisma.merchant.updateMany({
-      // You can specify the conditions for selection of merchants to update here.
-      data: {
-        name: req.body.name
-      }
-    })
+router.patch("/update-merchants-by-upsert/:id", async (req, res) => {
+  try {
+    const updateManyMerchants = await prisma.merchant.upsert({
+      where: { id: parseInt(req.params.id) },
+      update: {
+        ...req.body
+      },
+      create: {
+        ...req.body
+      },
+    });
 
-    res.status(200).json({ success: true, message: "Merchants updated successfully", data: updateManyMerchants });
+    res
+      .status(200)
+      .json({
+        success: true,
+        message: "Merchants updated successfully",
+        data: updateManyMerchants,
+      });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }
-})
-
+});
 
 export default router;
